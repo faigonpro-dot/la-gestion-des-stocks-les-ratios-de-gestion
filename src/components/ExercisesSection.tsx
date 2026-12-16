@@ -19,7 +19,6 @@ import {
 type SingleRatioType = 'sm' | 'cr' | 'vr';
 
 interface ExercisesSectionProps {
-  teacherMode: boolean;
   onExerciseSolved: (exerciseId: string) => void;
   solvedCount: number;
 }
@@ -51,7 +50,6 @@ const RATIO_BUTTONS: {
 ];
 
 export const ExercisesSection: React.FC<ExercisesSectionProps> = ({
-  teacherMode,
   onExerciseSolved,
 }) => {
   const [selectedType, setSelectedType] = useState<SingleRatioType>('sm');
@@ -361,7 +359,7 @@ export const ExercisesSection: React.FC<ExercisesSectionProps> = ({
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 {activeExercise.trendSeries.map((pt, idx) => {
-                  const revealValue = idx < 2 || checked || showSolution || teacherMode;
+                  const revealValue = idx < 2 || checked || showSolution;
                   return (
                     <div
                       key={pt.label}
@@ -703,7 +701,7 @@ export const ExercisesSection: React.FC<ExercisesSectionProps> = ({
           )}
 
           {/* Teacher / Detailed Correction */}
-          {(showSolution || checked || teacherMode) && (
+          {(showSolution || checked) && (
             <div className="rounded-xl border border-indigo-200 bg-indigo-50/40 p-5 space-y-2.5">
               <div className="text-xs font-bold uppercase tracking-wider text-indigo-800">
                 Corrigé détaillé (Méthode enseignant)

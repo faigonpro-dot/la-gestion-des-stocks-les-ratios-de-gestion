@@ -8,28 +8,61 @@ Application pédagogique interactive destinée aux élèves de la filière Comme
 - **Étude de cas guidée** : analyse d'entreprise aléatoire avec rédaction de note de service et export HTML.
 - **Évaluation par compétences** : parcours en 5 exercices noté sur 20 avec grille de maîtrise et export PDF du corrigé.
 
-## Publication directe sur GitHub Pages (sans configuration complexe)
+## Publication sur GitHub Pages (lien élève HTTPS)
 
-Les fichiers prêts à être diffusés sont déjà compilés dans le dossier **`/docs`** (avec les chemins relatifs `./` et `.nojekyll`), ce qui permet un déploiement direct sans aucune permission GitHub Actions supplémentaire.
+1. Dans votre dépôt GitHub, ouvrez **Settings → Pages**.
+2. Dans **Build and deployment → Source**, sélectionnez **GitHub Actions**.
+3. Créez le fichier `.github/workflows/deploy.yml` sur GitHub (**Add file → Create new file**) avec le contenu ci-dessous, puis cliquez sur **Commit changes** :
 
-### Étapes pour obtenir le lien élève (HTTPS) :
+```yaml
+name: Déployer sur GitHub Pages
 
-1. Cliquez sur **Push to GitHub** dans AI Studio.
-2. Dans votre dépôt GitHub, ouvrez **Settings** → **Pages**.
-3. Dans **Build and deployment → Source**, choisissez **Deploy from a branch**.
-4. Sélectionnez la branche **`main`** (ou `master`) et le dossier **`/docs`**, puis cliquez sur **Save**.
-5. Après quelques secondes, rafraîchissez la page : votre lien public prêt à partager avec les élèves s'affiche en haut de la page sous la forme :
-   `https://<votre-identifiant>.github.io/<nom-du-depot>/`
+on:
+  push:
+    branches: ['main', 'master']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: 'pages'
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --legacy-peer-deps
+      - run: npm run build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: './dist'
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+```
+
+4. Une fois l'action terminée dans l'onglet **Actions**, le lien prêt à partager aux élèves s'affiche dans **Settings → Pages**.
 
 ## Développement en local
 
 ```bash
 npm install
 npm run dev
-```
-
-Pour recompiler l'application (`dist/` et `docs/`) :
-
-```bash
 npm run build
 ```

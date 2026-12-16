@@ -9,7 +9,6 @@ import { TabId } from './types/stock';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<TabId>('course');
-  const [teacherMode, setTeacherMode] = useState<boolean>(false);
   const [solvedExerciseIds, setSolvedExerciseIds] = useState<string[]>([]);
   const [completedCaseIds, setCompletedCaseIds] = useState<string[]>([]);
   const [bestScore, setBestScore] = useState<number | null>(null);
@@ -31,8 +30,6 @@ export default function App() {
       <HeaderBanner
         activeTab={activeTab}
         onSelectTab={setActiveTab}
-        teacherMode={teacherMode}
-        onToggleTeacherMode={() => setTeacherMode((t) => !t)}
       />
 
       <main className="flex-1 mx-auto w-full max-w-7xl px-4 sm:px-8 py-8">
@@ -40,20 +37,17 @@ export default function App() {
         {activeTab === 'simulator' && <SimulatorSection />}
         {activeTab === 'exercises' && (
           <ExercisesSection
-            teacherMode={teacherMode}
             onExerciseSolved={handleExerciseSolved}
             solvedCount={solvedExerciseIds.length}
           />
         )}
         {activeTab === 'cases' && (
           <CaseStudiesSection
-            teacherMode={teacherMode}
             onCaseCompleted={handleCaseCompleted}
           />
         )}
         {activeTab === 'evaluation' && (
           <EvaluationSection
-            teacherMode={teacherMode}
             onEvaluationSubmitted={handleEvaluationSubmitted}
           />
         )}

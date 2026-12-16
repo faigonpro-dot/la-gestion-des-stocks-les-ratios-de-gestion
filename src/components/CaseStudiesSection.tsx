@@ -16,7 +16,6 @@ import {
 } from '../utils/calculations';
 
 interface CaseStudiesSectionProps {
-  teacherMode: boolean;
   onCaseCompleted: (caseId: string) => void;
 }
 
@@ -28,7 +27,6 @@ interface RefInputs {
 }
 
 export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
-  teacherMode,
   onCaseCompleted,
 }) => {
   const classicCases = useMemo(() => getClassicCaseStudies(), []);
@@ -470,7 +468,7 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
         </div>
 
         {/* Teacher Correction Panel */}
-        {(checked || teacherMode) && (
+        {checked && (
           <div className="rounded-xl border border-indigo-200 bg-indigo-50/40 p-5 space-y-3">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-800">
               <FileText className="w-4 h-4" aria-hidden="true" />

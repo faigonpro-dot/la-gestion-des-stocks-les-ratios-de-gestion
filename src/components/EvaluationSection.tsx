@@ -16,7 +16,6 @@ import {
 } from '../utils/calculations';
 
 interface EvaluationSectionProps {
-  teacherMode: boolean;
   onEvaluationSubmitted: (scoreOutOf20: number) => void;
 }
 
@@ -142,7 +141,6 @@ function toPdfText(input: string): string {
 }
 
 export const EvaluationSection: React.FC<EvaluationSectionProps> = ({
-  teacherMode,
   onEvaluationSubmitted,
 }) => {
   const [phase, setPhase] = useState<EvalPhase>('intro');
@@ -747,16 +745,6 @@ export const EvaluationSection: React.FC<EvaluationSectionProps> = ({
                           </label>
                         );
                       })}
-                    </div>
-                  )}
-
-                  {teacherMode && (
-                    <div className="rounded-xl border border-amber-200 bg-amber-50/70 px-3.5 py-2.5 text-xs text-amber-950 tabular-nums">
-                      <span className="font-bold">Corrigé enseignant : </span>
-                      {q.inputMode === 'numeric' && q.expectedNumeric !== undefined
-                        ? `${formatFrNumber(q.expectedNumeric, 2)} ${q.unitLabel ?? ''} — `
-                        : `${q.options?.find((o) => o.id === q.correctOptionId)?.text ?? ''} — `}
-                      {renderStockColoredText(q.explanation)}
                     </div>
                   )}
                 </div>
